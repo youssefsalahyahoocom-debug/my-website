@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Youssef ❤️ Esraa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffb6c1;
+      --purple: #d1c4e9;
+      --blue: #b3e5fc;
+      --white: #fff;
+      --shadow: 0 4px 32px 0 rgba(220, 144, 255, 0.15);
+      --main-gradient: linear-gradient(135deg, #ffd6e0 0%, #e0c3fc 100%);
+      --heart: #ff6f91;
+      --text-main: #a259c6;
+      --text-dark: #6d4c7d;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', Arial, sans-serif;
+      background: var(--main-gradient);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Password Overlay */
+    #password-overlay {
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(120deg, var(--pink), var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 1s;
+    }
+    #password-box {
+      background: rgba(255,255,255,0.85);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 40px 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatIn 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    @keyframes floatIn {
+      0% { transform: translateY(60px) scale(0.9); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    #password-box h2 {
+      font-family: 'Pacifico', cursive;
+      color: var(--heart);
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #fff6;
+      animation: heartbeat 2s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1);}
+      10%, 30% { transform: scale(1.08);}
+      20%, 40% { transform: scale(0.98);}
+      50% { transform: scale(1);}
+    }
+    #password-input {
+      padding: 12px 20px;
+      border-radius: 20px;
+      border: 1.5px solid var(--pink);
+      font-size: 1.1rem;
+      outline: none;
+      margin-bottom: 16px;
+      transition: box-shadow 0.3s;
+      box-shadow: 0 2px 8px #ffb6c133;
+      background: #fff;
+      color: var(--text-dark);
+      text-align: center;
+      width: 220px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 2px 8px #ffb6c133;}
+      50% { box-shadow: 0 4px 24px #ffb6c166;}
+    }
+    #password-btn {
+      background: var(--heart);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 32px;
+      font-size: 1.1rem;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #ffb6c133;
+      transition: background 0.3s, transform 0.2s;
+    }
+    #password-btn:hover {
+      background: #ff3b6f;
+      transform: scale(1.05);
+    }
+    #password-error {
+      color: var(--heart);
+      margin-top: 10px;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.5s;
+      animation: shake 0.5s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0);}
+      20%, 60% { transform: translateX(-8px);}
+      40%, 80% { transform: translateX(8px);}
+    }
+
+    /* Main Content */
+    #main-content {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 1;
+      animation: fadeInMain 1.2s;
+    }
+    @keyframes fadeInMain {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Floating Hearts/Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+      animation: floatParticle 8s linear infinite;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0.7) rotate(0deg);}
+      100% { transform: translateY(-10vh) scale(1.1) rotate(360deg);}
+    }
+
+    /* Title & Heading */
+    .main-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      color: var(--heart);
+      margin-top: 48px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 16px #fff7, 0 1px 0 #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: titlePop 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    @keyframes titlePop {
+      0% { transform: scale(0.7) translateY(-40px); opacity: 0;}
+      100% { transform: scale(1) translateY(0); opacity: 1;}
+    }
+    .main-title .heart {
+      margin: 0 12px;
+      font-size: 2.2rem;
+      color: #ff6f91;
+      animation: heartbeat 2s infinite;
+    }
+
+    /* Music Control */
+    #music-control {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 10;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 2px 16px #e0c3fc88;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      border: 2px solid var(--pink);
+      font-size: 1.6rem;
+      color: var(--heart);
+      opacity: 0.92;
+    }
+    #music-control:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    /* Romantic Message Section */
+    .romantic-section {
+      margin: 36px auto 24px auto;
+      max-width: 600px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .romantic-section .quote {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      animation: fadeInText 2s;
+    }
+    .romantic-section .heartbeat {
+      display: inline-block;
+      color: var(--heart);
+      font-size: 2.2rem;
+      animation: heartbeat 1.5s infinite;
+      margin-bottom: 8px;
+    }
+    .romantic-section .author {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      opacity: 0.7;
+      margin-top: 8px;
+      font-style: italic;
+    }
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Gallery */
+    .gallery-section {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 48px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gallery-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--text-main);
+      font-size: 2rem;
+      margin-bottom: 18px;
+      text-shadow: 0 1px 8px #fff7;
+      letter-spacing: 1px;
+      animation: fadeInText 1.5s;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    
+    /* [UPDATED] Gallery Item Base Style & Scroll Animation [Source: 8, 9] */
+    .gallery-item {
+      background: rgba(255,255,255,0.92);
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #e0c3fc44;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Scroll Animation Setup */
+      transform: translateY(40px) scale(0.95);
+      opacity: 0;
+      transition: all 0.8s ease; 
+      /* Note: Removed auto 'animation' so Scroll Trigger works properly */
+    }
+
+    /* Class added by JS when element is in view */
+    .gallery-item.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      max-width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-top: 14px;
+      box-shadow: 0 2px 12px #ffb6c133;
+      transition: transform 0.3s, filter 0.3s; /* Added filter transition */
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.03); /* Keeps existing hover lift */
+      box-shadow: 0 6px 24px #ffb6c166;
+    }
+
+    /* [UPDATED] New Hover Effect [Source: 1] */
+    .gallery-item:hover img {
+      transform: scale(1.08) rotate(-1.5deg);
+      filter: brightness(1.1);
+    }
+
+    /* [ADDED] Video Styling [Source: 5] */
+    .gallery-item video {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 14px;
+      margin-top: 14px;
+      box-shadow: 0 2px 12px #ffb6c133;
+      outline: none;
+    }
+
+    .photo-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      margin-top: 12px;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+    .photo-date {
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      opacity: 0.6;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .gallery-item img, .gallery-item video {
+        max-width: 180px;
+        height: auto; /* Allow auto height for videos */
+      }
+      .gallery-item img {
+        height: 180px;
+      }
+    }
+    @media (max-width: 600px) {
+      .main-title {
+        font-size: 2rem;
+      }
+      .gallery-title {
+        font-size: 1.3rem;
+      }
+      .gallery-grid {
+        gap: 16px;
+      }
+      .gallery-item img, .gallery-item video {
+        max-width: 120px;
+      }
+      .gallery-item img {
+        height: 120px;
+      }
+      #music-control {
+        bottom: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+      }
+      .romantic-section {
+        padding: 18px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="password-overlay">
+    <div id="password-box">
+      <h2>Enter the Secret to Love</h2>
+      <input type="password" id="password-input" placeholder="Enter password..." autocomplete="off" />
+      <button id="password-btn">Unlock</button>
+      <div id="password-error"></div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="main-title">
+      Youssef <span class="heart">❤️</span> Esraa
+    </div>
+
+    <div id="music-control" title="Play/Pause Music">
+      <span id="music-icon">🎵</span>
+    </div>
+    <audio id="bg-music" loop>
+      <source src="song.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <section class="romantic-section">
+      <div class="heartbeat">💗</div>
+      <div class="quote" id="romantic-quote"></div>
+      <div class="author">— Youssef to Esraa</div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-title">Our Memories Together</div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/Snapchat-1309031947.jpg" alt="7abybaty❤️">
+          <div class="photo-title">7abybaty❤️</div>
+          <div class="photo-date">22 Nov 2025</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/IMG-20241115-WA0242.jpg" alt="Our Rings💍">
+          <div class="photo-title">Our Rings💍</div>
+          <div class="photo-date">21 Oct 2024</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/IMG-20241115-WA0237.jpg" alt="Sarsora In Mansora🌚❤️">
+
+          <div class="photo-title">Sarsora In Mansora🌚❤️</div>
+          <div class="photo-date">21 Oct 2024</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/Snapchat-1948400051.jpg" alt="Malaky😇♥️">
+          <div class="photo-title">Malaky😇♥️</div>
+          <div class="photo-date">9 Dec 2025</div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/Snapchat-387694440.jpg" alt="❤️">
+          <div class="photo-title">❤️</div>
+          <div class="photo-date">9 Dec 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-title">Moments in Motion 🎥</div>
+    
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <video controls>
+            <source src="videos/Video1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="photo-title">دايما مع بعض🫂</div>
+          <div class="photo-date">01 / 01 / 2026</div>
+        </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <video controls>
+            <source src="videos/Video2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="photo-title">حل منطقي🤦🏻‍♂️🙄😂</div>
+          <div class="photo-date">23 / 12 / 2025</div>
+        </div>
+    
+        <div class="gallery-item">
+          <video controls>
+            <source src="videos/Video3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="photo-title">في بالي و قلبي و روحي❤️❤️</div>
+          <div class="photo-date">9 / 12 / 2025</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // --- Password Overlay Logic ---
+    const passwordOverlay = document.getElementById('password-overlay');
+    const passwordInput = document.getElementById('password-input');
+    const passwordBtn = document.getElementById('password-btn');
+    const passwordError = document.getElementById('password-error');
+    const mainContent = document.getElementById('main-content');
+    const correctPassword = "21/9/2024";
+
+    function showError(msg) {
+      passwordError.textContent = msg;
+      passwordError.style.opacity = 1;
+      passwordError.style.animation = "shake 0.5s";
+      setTimeout(() => {
+        passwordError.style.opacity = 0;
+        passwordError.style.animation = "";
+      }, 1800);
+    }
+
+    function unlockSite() {
+      passwordOverlay.style.opacity = 0;
+      setTimeout(() => {
+        passwordOverlay.style.display = "none";
+        mainContent.style.display = "flex";
+        setTimeout(() => {
+          mainContent.style.opacity = 1;
+          // [ADDED] Start Cinematic Scroll Animation after unlock
+          initScrollAnimation();
+        }, 100);
+        // Start music and particles
+        try { playMusic(); } catch(e){}
+        startParticles();
+        animateQuote();
+      }, 900);
+    }
+
+    passwordBtn.onclick = () => {
+      if (passwordInput.value === correctPassword) {
+        unlockSite();
+      } else {
+        showError("Oops! That's not the secret. Try again 💔");
+        passwordInput.value = "";
+      }
+    };
+    passwordInput.addEventListener('keydown', function(e){
+      if (e.key === "Enter") passwordBtn.click();
+    });
+
+    // --- Romantic Quote Animation ---
+    const romanticQuote = document.getElementById('romantic-quote');
+    const quoteText = "حبيبة قلبي سرسورة عاوزك تعرفي انك مش حبيبتي بس انتي صحبتي و اختي و امي و بنوتي انتي كل حاجه حلوه في حياتي و بجد لو لفيت الدنيا كلها مش هلاقي زيك , بعشقك.";
+    function animateQuote() {
+      romanticQuote.textContent = "";
+      let i = 0;
+      function type() {
+        if (i < quoteText.length) {
+          romanticQuote.textContent += quoteText[i];
+          i++;
+          setTimeout(type, 38 + Math.random()*40);
+        }
+      }
+      type();
+    }
+
+    // --- Music Control ---
+    const musicControl = document.getElementById('music-control');
+    const musicIcon = document.getElementById('music-icon');
+    const bgMusic = document.getElementById('bg-music');
+    let musicPlaying = false;
+
+    function playMusic() {
+      bgMusic.volume = 0.5;
+      bgMusic.play();
+      musicPlaying = true;
+      musicIcon.textContent = "⏸️";
+    }
+    function pauseMusic() {
+      bgMusic.pause();
+      musicPlaying = false;
+      musicIcon.textContent = "🎵";
+    }
+    musicControl.onclick = () => {
+      if (musicPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    };
+    bgMusic.onended = () => { bgMusic.play(); };
+
+    // Try to autoplay music after unlock (may require user interaction)
+    document.addEventListener('click', function autoPlayOnce() {
+      if (!musicPlaying && mainContent.style.display === "flex") {
+        playMusic();
+        document.removeEventListener('click', autoPlayOnce);
+      }
+    });
+
+    // --- Floating Hearts/Particles Animation ---
+    const canvas = document.getElementById('particles-canvas');
+    let ctx, W, H, particles = [];
+    function randomColor() {
+      const colors = ['#ffb6c1', '#ff6f91', '#d1c4e9', '#b3e5fc', '#fff0f6'];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+    function createParticle() {
+      const shapes = ['heart', 'petal', 'circle'];
+      const shape = shapes[Math.floor(Math.random()*shapes.length)];
+      return {
+        x: Math.random() * W,
+        y: H + 30 + Math.random()*40,
+        size: 16 + Math.random()*18,
+        speed: 0.7 + Math.random()*1.2,
+        drift: (Math.random()-0.5)*0.7,
+        opacity: 0.5 + Math.random()*0.5,
+        color: randomColor(),
+        shape,
+        angle: Math.random()*360,
+        rotateSpeed: (Math.random()-0.5)*0.6
+      };
+    }
+    function drawHeart(x, y, size, color, angle, opacity) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle * Math.PI/180);
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.moveTo(0, size/4);
+      ctx.bezierCurveTo(size/2, -size/2, size, size/3, 0, size);
+      ctx.bezierCurveTo(-size, size/3, -size/2, -size/2, 0, size/4);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+    function drawPetal(x, y, size, color, angle, opacity) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle * Math.PI/180);
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size/2.2, size/1.5, 0, 0, 2*Math.PI);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+    function drawCircle(x, y, size, color, opacity) {
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.arc(x, y, size/2.5, 0, 2*Math.PI);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+    function drawParticle(p) {
+      if (p.shape === 'heart') drawHeart(p.x, p.y, p.size, p.color, p.angle, p.opacity);
+      else if (p.shape === 'petal') drawPetal(p.x, p.y, p.size, p.color, p.angle, p.opacity);
+      else drawCircle(p.x, p.y, p.size, p.color, p.opacity);
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, W, H);
+      for (let p of particles) {
+        p.y -= p.speed;
+        p.x += p.drift;
+        p.angle += p.rotateSpeed;
+        if (p.y < -40 || p.x < -40 || p.x > W+40) {
+          Object.assign(p, createParticle());
+          p.y = H + 30 + Math.random()*40;
+        }
+        drawParticle(p);
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    function startParticles() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      W = canvas.width;
+      H = canvas.height;
+      ctx = canvas.getContext('2d');
+      particles = [];
+      for (let i=0; i<24; i++) {
+        let p = createParticle();
+        p.y = Math.random()*H;
+        particles.push(p);
+      }
+      animateParticles();
+    }
+    window.addEventListener('resize', () => {
+      if (mainContent.style.display === "flex") startParticles();
+    });
+
+    // --- [ADDED] Cinematic Scroll Animation Logic [Source: 6, 7] ---
+    function initScrollAnimation() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll(".gallery-item").forEach(item => {
+        observer.observe(item);
+      });
+    }
+
+    // --- Accessibility: Pause music on page blur ---
+    window.addEventListener('blur', () => { if (musicPlaying) pauseMusic(); });
+    window.addEventListener('focus', () => { if (!musicPlaying && mainContent.style.display === "flex") playMusic(); });
+
+    // --- End of Script ---
+  </script>
+</body>
+</html>
